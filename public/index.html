@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coupe de Escriva Basketball</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="welcomePage" class="page active">
+        <div class="welcome-container">
+            <h1>Coupe de Escriva</h1>
+            <p class="subtitle">Official Scorekeeper</p>
+            <button class="btn start-btn" onclick="showPage('setupPage')">Begin Setup</button>
+        </div>
+    </div>
+
+    <div id="setupPage" class="page">
+        <div class="page-header"><h1>Team Setup</h1></div>
+        <div class="setup-container">
+            <div class="team-setup">
+                <h2>Home Team</h2>
+                <input type="text" id="homeTeamName" value="HOME">
+                <div id="homePlayers">
+                    <div class="player-item"><input type="text" class="home-player" placeholder="Player Name"></div>
+                </div>
+                <button class="btn" onclick="addPlayer('home')">Add Player</button>
+            </div>
+            <div class="team-setup">
+                <h2>Away Team</h2>
+                <input type="text" id="awayTeamName" value="AWAY">
+                <div id="awayPlayers">
+                    <div class="player-item"><input type="text" class="away-player" placeholder="Player Name"></div>
+                </div>
+                <button class="btn" onclick="addPlayer('away')">Add Player</button>
+            </div>
+            <button class="btn start-btn" style="margin-top: 20px;" onclick="startGame()">Start Game</button>
+        </div>
+    </div>
+
+    <div id="scoringPage" class="page">
+        <div class="page-header">
+            <h1>Scoreboard</h1>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showPage('statsPage')">Stats</button>
+                <button class="btn btn-secondary" onclick="showPage('boxscorePage')">Box Score</button>
+                <button class="btn btn-secondary" onclick="showPage('shotGalleryPage')">Shot Map</button>
+                <button class="btn btn-danger" onclick="resetGame()">Reset</button>
+            </div>
+        </div>
+        <div class="scoring-container">
+            <div class="teams-grid">
+                <div class="team-card">
+                    <div class="team-label">HOME</div>
+                    <div class="team-name-small" id="homeNameDisplay">HOME</div>
+                    <div class="scorecard" id="home-score">0</div>
+                    <div class="score-buttons">
+                        <button onclick="manualScore('home', 1)">+1</button>
+                        <button onclick="manualScore('home', 2)">+2</button>
+                        <button onclick="manualScore('home', 3)">+3</button>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-label">AWAY</div>
+                    <div class="team-name-small" id="awayNameDisplay">AWAY</div>
+                    <div class="scorecard" id="guest-score">0</div>
+                    <div class="score-buttons">
+                        <button onclick="manualScore('away', 1)">+1</button>
+                        <button onclick="manualScore('away', 2)">+2</button>
+                        <button onclick="manualScore('away', 3)">+3</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="statsPage" class="page">
+        <div class="page-header">
+            <h1>Stats Tracker</h1>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showPage('scoringPage')">Score</button>
+                <button class="btn btn-secondary" onclick="showPage('boxscorePage')">Box Score</button>
+                 <button class="btn btn-secondary" onclick="showPage('shotGalleryPage')">Shot Map</button>
+            </div>
+        </div>
+        <div class="stats-container">
+            <h2 id="statsHomeTeamName">HOME</h2>
+            <div id="homeStatsTracker"></div>
+            <h2 id="statsAwayTeamName" style="margin-top: 20px;">AWAY</h2>
+            <div id="awayStatsTracker"></div>
+        </div>
+    </div>
+
+    <div id="boxscorePage" class="page">
+        <div class="page-header">
+            <h1>Box Score</h1>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showPage('scoringPage')">Score</button>
+                <button class="btn btn-secondary" onclick="showPage('statsPage')">Stats</button>
+                <button class="btn btn-secondary" onclick="showPage('shotGalleryPage')">Shot Map</button>
+            </div>
+        </div>
+        <div class="boxscore-container">
+            <h2 id="boxHomeTeamTitle">HOME</h2>
+            <table class="stats-table"><thead id="homeStatsHead"></thead><tbody id="homeStatsBody"></tbody></table>
+            
+            <h2 id="boxAwayTeamTitle" style="margin-top:20px;">AWAY</h2>
+            <table class="stats-table"><thead id="awayStatsHead"></thead><tbody id="awayStatsBody"></tbody></table>
+        </div>
+    </div>
+
+    <div id="shotGalleryPage" class="page">
+        <div class="page-header">
+            <h1>Shot Gallery</h1>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showPage('scoringPage')">Score</button>
+                <button class="btn btn-secondary" onclick="showPage('boxscorePage')">Box Score</button>
+            </div>
+        </div>
+        <div class="shot-gallery-container">
+            <div class="team-maps-section">
+                <h3>Team Shot Maps</h3>
+                <div class="team-maps">
+                    <div class="map-item">
+                        <h4 id="homeTeamTitle">HOME</h4>
+                        <canvas id="homeMiniMap" width="300" height="282" style="background:#1e5f8c; border-radius:8px;"></canvas>
+                    </div>
+                    <div class="map-item">
+                        <h4 id="awayTeamTitle">AWAY</h4>
+                        <canvas id="awayMiniMap" width="300" height="282" style="background:#1e5f8c; border-radius:8px;"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="player-maps-section">
+                <h3>Player Shot Maps</h3>
+                <div class="player-selector">
+                    <div class="team-player-buttons">
+                        <h4 id="playerTeamTitle">HOME</h4>
+                        <div id="homePlayerButtons" class="player-buttons-list"></div>
+                    </div>
+                    <div class="team-player-buttons">
+                        <h4 id="playerTeamTitle2">AWAY</h4>
+                        <div id="awayPlayerButtons" class="player-buttons-list"></div>
+                    </div>
+                </div>
+                <div class="individual-map-container">
+                    <h4 id="selectedPlayerTitle" style="text-align:center; margin-bottom:10px;">Select a Player</h4>
+                    <canvas id="playerShotMap" width="300" height="282" style="background:#1e5f8c; border-radius:8px; margin:0 auto; display:block;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reboundModal" class="modal">
+        <div class="modal-content">
+            <h2>Add Rebound</h2>
+            <p id="reboundPlayerName" style="color:white; font-weight:bold; text-align:center;"></p>
+            <div class="modal-option-buttons">
+                <button class="btn" onclick="confirmRebound('offensive')">Offensive</button>
+                <button class="btn" onclick="confirmRebound('defensive')">Defensive</button>
+            </div>
+            <button class="btn btn-secondary" onclick="closeModal('reboundModal')" style="width:100%">Cancel</button>
+        </div>
+    </div>
+
+    <div id="ftModal" class="modal">
+        <div class="modal-content">
+            <h2>Free Throw: <span id="ftPlayerName"></span></h2>
+            <div class="modal-option-buttons">
+                <button class="btn" style="background:#2ecc71" onclick="confirmFreeThrow(true)">Made</button>
+                <button class="btn" style="background:#e74c3c" onclick="confirmFreeThrow(false)">Missed</button>
+            </div>
+            <button class="btn btn-secondary" onclick="closeModal('ftModal')" style="width:100%">Cancel</button>
+        </div>
+    </div>
+
+    <div id="fgaModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <h2>Shooting: <span id="fgaPlayerName"></span></h2>
+            <p style="color: #ccc; font-size: 0.9em; text-align: center;">Tap = Miss (Red) | Double Tap = Made (Green)</p>
+            <div class="court-canvas-wrapper" id="courtWrapper">
+                <canvas id="shotCanvas" width="350" height="329"></canvas> 
+                </div>
+            <button class="btn btn-secondary" onclick="closeModal('fgaModal')" style="width:100%; margin-top:10px;">Cancel</button>
+        </div>
+    </div>
+    
+    <div id="manualScoreModal" class="modal">
+        <div class="modal-content">
+            <h2>Select Scorer</h2>
+            <select id="manualScorerSelect"></select>
+            <div class="modal-buttons">
+                <button class="btn" onclick="confirmManualScore()">Confirm</button>
+                <button class="btn btn-secondary" onclick="closeModal('manualScoreModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
